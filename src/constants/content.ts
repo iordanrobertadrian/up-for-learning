@@ -132,6 +132,21 @@ export const galleryIntro = {
  * clientului); rămân doar pentru cititoarele de ecran.
  */
 export const galleryCategories: GalleryCategory[] = [
+  // Prima categorie se deschide implicit. Crăciunul stă primul doar în perioada
+  // sărbătorilor; după aceea se mută la final, după Halloween.
+  {
+    id: "craciun",
+    label: "Crăciun",
+    icon: "christmas",
+    videos: [
+      {
+        src: "/videos/craciun-up-for-learning.mp4",
+        poster: "/videos/craciun-up-for-learning.jpg",
+        title: "Teatru de păpuși de Crăciun la Up for Learning",
+      },
+    ],
+    images: [],
+  },
   {
     id: "activitati",
     label: "Activități",
@@ -185,19 +200,6 @@ export const galleryCategories: GalleryCategory[] = [
         alt: "Copii în costume de Halloween, cu diplomele de participare, alături de profesori",
       },
     ],
-  },
-  {
-    id: "craciun",
-    label: "Crăciun",
-    icon: "christmas",
-    videos: [
-      {
-        src: "/videos/craciun-up-for-learning.mp4",
-        poster: "/videos/craciun-up-for-learning.jpg",
-        title: "Teatru de păpuși de Crăciun la Up for Learning",
-      },
-    ],
-    images: [],
   },
 ];
 
