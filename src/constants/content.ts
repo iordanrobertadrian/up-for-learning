@@ -127,7 +127,7 @@ export const galleryIntro = {
 
 /**
  * Galeria de pe prima pagină, organizată pe categorii (taburi). Pentru un
- * eveniment nou (de ex. Crăciun) se adaugă o categorie aici; taburile fără
+ * eveniment nou se adaugă o categorie aici; taburile fără
  * conținut nu se afișează. Titlurile clipurilor nu se afișează (cerința
  * clientului); rămân doar pentru cititoarele de ecran.
  */
@@ -185,6 +185,19 @@ export const galleryCategories: GalleryCategory[] = [
         alt: "Copii în costume de Halloween, cu diplomele de participare, alături de profesori",
       },
     ],
+  },
+  {
+    id: "craciun",
+    label: "Crăciun",
+    icon: "christmas",
+    videos: [
+      {
+        src: "/videos/craciun-up-for-learning.mp4",
+        poster: "/videos/craciun-up-for-learning.jpg",
+        title: "Teatru de păpuși de Crăciun la Up for Learning",
+      },
+    ],
+    images: [],
   },
 ];
 
