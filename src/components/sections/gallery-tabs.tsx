@@ -68,7 +68,7 @@ export function GalleryTabs({ categories }: { categories: GalleryCategory[] }) {
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActiveId(category.id)}
                 className={cn(
-                  "relative inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 sm:px-6",
+                  "relative inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 sm:px-6",
                   selected ? "text-cream" : "text-brand-700 hover:bg-brand-50",
                 )}
               >
@@ -84,7 +84,7 @@ export function GalleryTabs({ categories }: { categories: GalleryCategory[] }) {
                     }
                   />
                 ) : null}
-                <Icon className="relative h-4 w-4" aria-hidden="true" />
+                <Icon className="relative hidden h-4 w-4 sm:block" aria-hidden="true" />
                 <span className="relative">{category.label}</span>
               </button>
             );
@@ -115,6 +115,15 @@ export function GalleryTabs({ categories }: { categories: GalleryCategory[] }) {
 
 function CategoryPanel({ category }: { category: GalleryCategory }) {
   const { videos, images } = category;
+
+  // Un singur clip, fără fotografii: centrat, nu pierdut în grila de 4.
+  if (images.length === 0 && videos.length === 1) {
+    return (
+      <div className="mx-auto max-w-[360px]">
+        <VideoReels videos={videos} layout="single" />
+      </div>
+    );
+  }
 
   // Doar clipuri: peretele de clipuri.
   if (images.length === 0) return <VideoReels videos={videos} />;
