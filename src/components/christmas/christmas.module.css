@@ -1,0 +1,68 @@
+/* Ghirlandele sunt dale repetate; --tile e lățimea unei dale. */
+.garland {
+  --tile: 220px;
+  height: calc(var(--tile) * 128 / 520);
+}
+
+.tinsel {
+  --tile: 240px;
+  height: calc(var(--tile) * 44 / 300);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-position: top center;
+  background-size: var(--tile) auto;
+}
+
+.village {
+  height: max(155px, 17.1875vw);
+  background-repeat: no-repeat;
+  background-position: 38% bottom;
+  background-size: max(900px, 100%) auto;
+}
+
+@media (min-width: 640px) {
+  .garland {
+    --tile: 300px;
+  }
+
+  .tinsel {
+    --tile: 300px;
+  }
+}
+
+.twinkleA {
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+.twinkleB {
+  animation: twinkle 3.6s ease-in-out -1.8s infinite;
+}
+
+.sway {
+  transform-origin: 53% 20%;
+  animation: sway 6s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.1;
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}

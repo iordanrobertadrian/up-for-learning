@@ -2,6 +2,7 @@ import { Star } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 
+import { FirCorner } from "@/components/christmas/decorations";
 import { TeamCard } from "@/components/cards/team-card";
 import { ValueCard } from "@/components/cards/value-card";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
@@ -28,7 +29,8 @@ export default function AboutPage() {
         ])}
       />
 
-      <section className="overflow-hidden bg-[#fdfbf6] pb-8 pt-12 sm:pt-16">
+      <section className="relative overflow-hidden bg-[#fdfbf6] pb-8 pt-12 sm:pt-16">
+        <FirCorner side="right" className="hidden md:block" />
         <div className="mx-auto grid w-full max-w-[1320px] items-center gap-10 px-5 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8">
           <div className="max-w-xl">
             <Reveal>
@@ -71,9 +73,9 @@ export default function AboutPage() {
 
       <Section tone="cream" size="wide" className="pt-8">
         <StaggerGroup className="grid gap-6 md:grid-cols-3">
-          {values.map((value) => (
+          {values.map((value, index) => (
             <StaggerItem key={value.title} className="h-full">
-              <ValueCard value={value} />
+              <ValueCard value={value} index={index} />
             </StaggerItem>
           ))}
         </StaggerGroup>
@@ -89,9 +91,9 @@ export default function AboutPage() {
         </Reveal>
 
         <StaggerGroup className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {team.map((member) => (
+          {team.map((member, index) => (
             <StaggerItem key={member.slug} className="h-full">
-              <TeamCard member={member} />
+              <TeamCard member={member} index={index} />
             </StaggerItem>
           ))}
         </StaggerGroup>

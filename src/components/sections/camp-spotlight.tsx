@@ -10,6 +10,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 
+import { Gifts, LightGarland } from "@/components/christmas/decorations";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/constants/navigation";
@@ -34,6 +35,8 @@ export function CampSpotlight({ camp }: { camp: FeaturedCamp }) {
             aria-hidden="true"
             className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold-400/20 blur-3xl"
           />
+          <LightGarland className="top-0 z-10" />
+          <Gifts className="absolute bottom-1 left-10 hidden w-[210px] lg:block" />
           <div className="relative grid grid-cols-1 items-center gap-8 p-5 sm:p-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12 lg:p-10">
             {image ? (
               <figure>

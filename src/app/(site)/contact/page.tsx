@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 
+import { CardOrnament } from "@/components/christmas/decorations";
 import { Reveal } from "@/components/motion/reveal";
 import { JsonLd, breadcrumbSchema } from "@/components/seo/json-ld";
 import { MapEmbed } from "@/components/sections/map-embed";
@@ -108,8 +109,9 @@ export default function ContactPage() {
                 <Reveal
                   key={item.label}
                   delay={index * 0.06}
-                  className="rounded-3xl bg-cream/70 p-6 ring-1 ring-black/[0.03]"
+                  className="relative rounded-3xl bg-cream/70 p-6 ring-1 ring-black/[0.03]"
                 >
+                  <CardOrnament small seed={index} />
                   <IconCircle
                     icon={item.icon}
                     accent={index % 2 === 0 ? "brand" : "gold"}

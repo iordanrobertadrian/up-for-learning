@@ -1,10 +1,18 @@
 import Image from "next/image";
 
+import { CardOrnament } from "@/components/christmas/decorations";
 import type { TeamMember } from "@/types";
 
-export function TeamCard({ member }: { member: TeamMember }) {
+export function TeamCard({
+  member,
+  index = 0,
+}: {
+  member: TeamMember;
+  index?: number;
+}) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-black/[0.03] transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-black/[0.03] transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+      <CardOrnament seed={index} />
       <div className="relative aspect-[4/5] overflow-hidden bg-beige-light">
         <Image
           src={member.image}

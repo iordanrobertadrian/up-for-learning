@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
+import { CardOrnament } from "@/components/christmas/decorations";
 import { submitEnrollmentAction } from "@/actions/enrollment.actions";
 import { Checkbox, Input, Select, Textarea } from "@/components/form/fields";
 import { Button } from "@/components/ui/button";
@@ -126,8 +127,9 @@ export function EnrollmentForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-3xl bg-white p-6 shadow-card ring-1 ring-black/[0.03] sm:p-8 lg:p-10"
+      className="relative rounded-3xl bg-white p-6 shadow-card ring-1 ring-black/[0.03] sm:p-8 lg:p-10"
     >
+      <CardOrnament small />
       <div className="sr-only" aria-hidden="true">
         <label htmlFor="website">Nu completa acest câmp</label>
         <input

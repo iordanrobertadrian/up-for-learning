@@ -1,3 +1,4 @@
+import { CardOrnament } from "@/components/christmas/decorations";
 import { IconCircle } from "@/components/ui/icon-circle";
 import { cn } from "@/lib/utils";
 import type { ProcessStep } from "@/types";
@@ -10,6 +11,7 @@ export function ProcessCard({ step }: { step: ProcessStep }) {
         step.accent === "gold" ? "bg-gold-50" : "bg-white",
       )}
     >
+      <CardOrnament seed={step.number} />
       <IconCircle icon={step.icon} accent={step.accent} size="lg" />
       <h3
         className={cn(

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { LogoHats } from "@/components/christmas/decorations";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
 
@@ -32,16 +33,22 @@ export function Logo({
   );
 
   if (!asLink) {
-    return <span className={cn("block", className)}>{image}</span>;
+    return (
+      <span className={cn("relative block", className)}>
+        {image}
+        <LogoHats />
+      </span>
+    );
   }
 
   return (
     <Link
       href="/"
       aria-label={`${siteConfig.name} — pagina principală`}
-      className={cn("block shrink-0", className)}
+      className={cn("relative block shrink-0", className)}
     >
       {image}
+      <LogoHats />
     </Link>
   );
 }

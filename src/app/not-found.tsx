@@ -1,6 +1,8 @@
 import { ArrowLeft, Compass } from "lucide-react";
 import Link from "next/link";
 
+import { FirCorner } from "@/components/christmas/decorations";
+import { Snowfall } from "@/components/christmas/snowfall";
 import { Button } from "@/components/ui/button";
 import { Blob } from "@/components/ui/decorations";
 import { Logo } from "@/components/ui/logo";
@@ -11,6 +13,10 @@ export default function NotFound() {
     <div className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-5 py-16 text-center">
       <Blob className="-left-24 top-10 h-72 w-72" color="sage" />
       <Blob className="-right-24 bottom-10 h-72 w-72" color="gold" />
+
+      <FirCorner className="hidden md:block" />
+      <FirCorner side="right" className="hidden md:block" />
+      <Snowfall />
 
       <Logo asLink priority className="w-[180px]" />
 

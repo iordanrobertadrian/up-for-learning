@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { LightGarland } from "@/components/christmas/decorations";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
 import { ROUTES, mainNav } from "@/constants/navigation";
@@ -100,6 +101,8 @@ export function Navbar() {
           </button>
         </div>
       </nav>
+
+      <LightGarland pine className="top-full -mt-px" />
 
       <MobileMenu open={open} onClose={() => setOpen(false)} isActive={isActive} />
     </header>

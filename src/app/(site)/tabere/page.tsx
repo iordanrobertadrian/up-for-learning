@@ -2,6 +2,7 @@ import { BookOpen, Heart, Tent } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 
+import { CardOrnament, FirCorner } from "@/components/christmas/decorations";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
 import {
   JsonLd,
@@ -40,7 +41,8 @@ export default function TripsPage() {
       />
       <JsonLd data={campEventSchema(featuredCamp)} />
 
-      <section className="overflow-hidden bg-[#f9f8f2] pb-6 pt-12 sm:pt-16">
+      <section className="relative overflow-hidden bg-[#f9f8f2] pb-6 pt-12 sm:pt-16">
+        <FirCorner side="right" className="hidden md:block" />
         <div className="mx-auto grid w-full max-w-[1320px] items-center gap-8 px-5 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8">
           <div className="max-w-xl">
             <Reveal>
@@ -77,9 +79,9 @@ export default function TripsPage() {
           Excursii tematice
         </SectionLabel>
         <StaggerGroup className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {thematicTrips.map((item) => (
+          {thematicTrips.map((item, index) => (
             <StaggerItem key={item.slug} className="h-full">
-              <CategoryCard item={item} tone="brand" />
+              <CategoryCard index={index} item={item} tone="brand" />
             </StaggerItem>
           ))}
         </StaggerGroup>
@@ -90,9 +92,9 @@ export default function TripsPage() {
           Tabere educaționale
         </SectionLabel>
         <StaggerGroup className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {educationalCamps.map((item) => (
+          {educationalCamps.map((item, index) => (
             <StaggerItem key={item.slug} className="h-full">
-              <CategoryCard item={item} tone="gold" />
+              <CategoryCard index={index} item={item} tone="gold" />
             </StaggerItem>
           ))}
         </StaggerGroup>
@@ -144,13 +146,16 @@ function SectionLabel({
 function CategoryCard({
   item,
   tone,
+  index,
 }: {
   item: CategoryItem;
+  index: number;
   tone: "brand" | "gold";
 }) {
   const Icon = item.icon;
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-black/[0.03] transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-black/[0.03] transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+      <CardOrnament seed={index} />
       <div className="relative aspect-[4/3] overflow-hidden">
         <Image
           src={item.image}

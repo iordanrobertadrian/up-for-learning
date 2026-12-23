@@ -2,6 +2,7 @@ import { ChevronRight, Star } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { FirCorner, Gifts } from "@/components/christmas/decorations";
 import { Reveal } from "@/components/motion/reveal";
 import { Blob, DotGrid } from "@/components/ui/decorations";
 import { ROUTES } from "@/constants/navigation";
@@ -30,6 +31,8 @@ export function PageHero({
     <section className="relative overflow-hidden bg-hero-fade pb-14 pt-10 sm:pb-16 sm:pt-14">
       <Blob className="-right-20 -top-10 h-72 w-72" color="sage" />
       <Blob className="-left-24 bottom-0 h-64 w-64" color="gold" />
+      <FirCorner side="right" className="hidden md:block" />
+      <Gifts className="absolute bottom-2 right-[12%] hidden w-[300px] lg:block" />
       <DotGrid className="right-10 bottom-6 hidden lg:block" />
 
       <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-6 lg:px-8">

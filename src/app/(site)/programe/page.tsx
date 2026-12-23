@@ -1,6 +1,7 @@
 import { CalendarCheck, Percent, Plus } from "lucide-react";
 import type { Metadata } from "next";
 
+import { CardOrnament, FirCorner, Gifts, LightGarland } from "@/components/christmas/decorations";
 import { CourseCard } from "@/components/cards/course-card";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
 import {
@@ -22,7 +23,9 @@ import {
   programsClosing,
   programsIntro,
 } from "@/constants/content";
+import { christmasTheme } from "@/config/christmas";
 import { buildMetadata } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = buildMetadata({
   title: "Programe și ateliere",
@@ -55,6 +58,8 @@ export default function ProgramsPage() {
         <Blob className="-right-24 top-0 h-80 w-80" color="gold" />
         <Blob className="-left-24 top-10 h-72 w-72" color="sage" />
         <DotGrid className="right-10 top-16 hidden lg:block" />
+        <FirCorner className="hidden md:block" />
+        <FirCorner side="right" className="hidden md:block" />
         <Reveal className="mx-auto max-w-2xl px-5 text-center sm:px-6">
           <h1 className="font-display text-5xl font-bold uppercase tracking-tight text-brand-600 sm:text-6xl">
             {programsIntro.title}
@@ -70,7 +75,13 @@ export default function ProgramsPage() {
       </section>
 
       <Section tone="cream" size="wide" className="pt-14">
-        <Reveal className="mb-12 rounded-3xl bg-brand-700 p-5 shadow-lift sm:p-6">
+        <Reveal
+          className={cn(
+            "relative mb-12 overflow-hidden rounded-3xl bg-brand-700 p-5 shadow-lift sm:p-6",
+            christmasTheme.enabled && "!pt-14",
+          )}
+        >
+          <LightGarland className="top-0" />
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3.5">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold-400 text-brand-900">
@@ -129,9 +140,10 @@ export default function ProgramsPage() {
         </StaggerGroup>
 
         <StaggerGroup className="mt-8 grid gap-7 lg:grid-cols-2">
-          {programHighlights.map((item) => (
+          {programHighlights.map((item, index) => (
             <StaggerItem key={item.slug} className="h-full">
-              <div className="flex h-full flex-col gap-5 rounded-3xl bg-white p-7 shadow-card ring-1 ring-black/[0.03] sm:flex-row sm:items-center">
+              <div className="relative flex h-full flex-col gap-5 rounded-3xl bg-white p-7 shadow-card ring-1 ring-black/[0.03] sm:flex-row sm:items-center">
+                <CardOrnament small seed={index} />
                 <IconCircle
                   icon={item.icon}
                   accent={item.accent}
@@ -196,6 +208,7 @@ export default function ProgramsPage() {
 
       <section className="bg-cream pb-20 text-center">
         <Reveal className="mx-auto max-w-2xl px-5 sm:px-6">
+          <Gifts className="mx-auto mb-8 w-[260px] sm:w-[320px]" />
           <p className="font-display text-xl font-semibold text-brand-700 sm:text-2xl">
             {programsClosing}
           </p>

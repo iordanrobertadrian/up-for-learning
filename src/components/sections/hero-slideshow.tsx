@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 
+import { FirCorner, LogoHats } from "@/components/christmas/decorations";
 import { siteConfig } from "@/config/site";
 
 type Slide = {
@@ -105,15 +106,18 @@ export function HeroSlideshow() {
           >
             {active.type === "logo" ? (
               <div className="flex h-full w-full items-center justify-center p-8 sm:p-10">
-                <Image
-                  src={active.src}
-                  alt={active.alt}
-                  width={1200}
-                  height={1200}
-                  priority
-                  sizes="(max-width: 1024px) 92vw, 620px"
-                  className="h-full w-full object-contain"
-                />
+                <div className="relative h-full w-full">
+                  <Image
+                    src={active.src}
+                    alt={active.alt}
+                    width={1200}
+                    height={1200}
+                    priority
+                    sizes="(max-width: 1024px) 92vw, 620px"
+                    className="h-full w-full object-contain"
+                  />
+                  <LogoHats withChildren />
+                </div>
               </div>
             ) : (
               <Image
@@ -127,6 +131,7 @@ export function HeroSlideshow() {
             )}
           </motion.div>
         </AnimatePresence>
+        <FirCorner compact />
       </div>
 
       <div className="mt-5 flex items-center justify-center gap-1">

@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 
+import { LightGarland } from "@/components/christmas/decorations";
 import { Reveal } from "@/components/motion/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -26,7 +27,8 @@ export function FeaturedCampSection({ camp }: { camp: FeaturedCamp }) {
       className="scroll-mt-24 bg-cream pb-4 pt-12 sm:pt-16"
     >
       <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-6 lg:px-8">
-        <Reveal className="overflow-hidden rounded-[2rem] bg-white shadow-lift ring-1 ring-black/[0.03]">
+        <Reveal className="relative overflow-hidden rounded-[2rem] bg-white shadow-lift ring-1 ring-black/[0.03]">
+          <LightGarland className="top-0 z-10" />
           <div className="grid lg:grid-cols-[1.05fr_1fr]">
             <div className="grid grid-cols-2 gap-2 bg-beige-light p-2 lg:grid-rows-[1fr_auto_auto]">
               {main ? (

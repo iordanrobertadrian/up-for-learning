@@ -2,16 +2,35 @@ import { Facebook, Instagram, Mail, MapPin, Phone, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import {
+  LightGarland,
+  SnowDrift,
+  WinterVillage,
+} from "@/components/christmas/decorations";
 import { Logo } from "@/components/ui/logo";
 import { footerNav } from "@/constants/navigation";
+import { christmasTheme } from "@/config/christmas";
 import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
 
 export function Footer() {
   const year = 2026;
 
   return (
-    <footer className="border-t border-sage/70 bg-brand-800 text-cream/90">
-      <div className="mx-auto w-full max-w-[1320px] px-5 py-16 sm:px-6 lg:px-8">
+    <footer
+      className={cn(
+        "relative bg-brand-800 text-cream/90",
+        !christmasTheme.enabled && "border-t border-sage/70",
+      )}
+    >
+      <SnowDrift />
+      <LightGarland className="top-5" />
+      <div
+        className={cn(
+          "mx-auto w-full max-w-[1320px] px-5 py-16 sm:px-6 lg:px-8",
+          christmasTheme.enabled && "pb-6 pt-24",
+        )}
+      >
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <div className="inline-block rounded-2xl bg-cream/95 p-3">
@@ -129,6 +148,7 @@ export function Footer() {
           </a>
         </div>
       </div>
+      <WinterVillage />
     </footer>
   );
 }

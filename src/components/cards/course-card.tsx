@@ -1,12 +1,14 @@
 import Image from "next/image";
 
+import { CardOrnament } from "@/components/christmas/decorations";
 import { IconCircle } from "@/components/ui/icon-circle";
 import { cn } from "@/lib/utils";
 import type { Course } from "@/types";
 
 export function CourseCard({ course }: { course: Course }) {
   return (
-    <article className="group flex h-full flex-col rounded-3xl bg-white text-center shadow-card ring-1 ring-black/[0.03] transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+    <article className="group relative flex h-full flex-col rounded-3xl bg-white text-center shadow-card ring-1 ring-black/[0.03] transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+      <CardOrnament seed={course.slug} />
       <div className="relative">
         <div className="relative aspect-[16/10] overflow-hidden rounded-t-3xl">
           <Image
